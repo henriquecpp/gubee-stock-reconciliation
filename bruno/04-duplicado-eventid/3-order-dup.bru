@@ -1,0 +1,38 @@
+meta {
+  name: 4.3 ORDER_CREATED (mesmo eventId, 2a vez)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventId": "s4-evt-002",
+    "type": "ORDER_CREATED",
+    "occurredAt": "2026-05-28T10:05:00Z",
+    "marketplace": "MERCADO_LIVRE",
+    "accountId": "account-001",
+    "externalOrderId": "S4-ML-1",
+    "sku": "ABC-4",
+    "quantity": 2
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq IGNORED
+  res.body.currentStock: eq 8
+}
+
+docs {
+  Cenario 4. Mesmo eventId chega de novo -> IGNORED. O saldo NAO baixa de novo (continua 8).
+}

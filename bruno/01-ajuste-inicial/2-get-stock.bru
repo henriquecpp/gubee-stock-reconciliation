@@ -1,0 +1,19 @@
+meta {
+  name: 1.2 GET saldo (espera 10)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/stocks/account-001/ABC-1
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.available: eq 10
+}
+
+docs {
+  Confirma que o saldo atual e 10.
+}

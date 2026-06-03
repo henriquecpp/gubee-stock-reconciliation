@@ -1,0 +1,19 @@
+meta {
+  name: 4.4 GET saldo (espera 8)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/stocks/account-001/ABC-4
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.available: eq 8
+}
+
+docs {
+  Confirma que o evento duplicado nao teve efeito: saldo 8.
+}

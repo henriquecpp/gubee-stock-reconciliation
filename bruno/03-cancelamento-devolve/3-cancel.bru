@@ -1,0 +1,38 @@
+meta {
+  name: 3.3 ORDER_CANCELLED quantity=2
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventId": "s3-evt-003",
+    "type": "ORDER_CANCELLED",
+    "occurredAt": "2026-05-28T10:10:00Z",
+    "marketplace": "MERCADO_LIVRE",
+    "accountId": "account-001",
+    "externalOrderId": "S3-ML-1",
+    "sku": "ABC-3",
+    "quantity": 2
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq PROCESSED
+  res.body.currentStock: eq 10
+}
+
+docs {
+  Cenario 3. Cancelamento do mesmo pedido devolve 2 -> volta a 10.
+}

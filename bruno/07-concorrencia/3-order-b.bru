@@ -1,0 +1,38 @@
+meta {
+  name: 7.3 ORDER_CREATED B (quantity=1)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventId": "s7-evt-003",
+    "type": "ORDER_CREATED",
+    "occurredAt": "2026-05-28T10:05:00Z",
+    "marketplace": "MERCADO_LIVRE",
+    "accountId": "account-001",
+    "externalOrderId": "S7-ML-B",
+    "sku": "ABC-7",
+    "quantity": 1
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq INCONSISTENT
+  res.body.currentStock: eq 0
+}
+
+docs {
+  Segundo pedido sobre estoque ja zerado -> INCONSISTENT, sem saldo negativo.
+}

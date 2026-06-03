@@ -1,0 +1,19 @@
+meta {
+  name: 3.4 GET saldo (espera 10)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/stocks/account-001/ABC-3
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.available: eq 10
+}
+
+docs {
+  Confirma saldo 10.
+}

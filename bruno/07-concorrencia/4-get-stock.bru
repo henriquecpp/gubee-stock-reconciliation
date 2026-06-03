@@ -1,0 +1,19 @@
+meta {
+  name: 7.4 GET saldo (espera 0, nunca -1)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/stocks/account-001/ABC-7
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.available: eq 0
+}
+
+docs {
+  Saldo final 0. O check (available >= 0) e o lock pessimista garantem que nunca fica -1.
+}

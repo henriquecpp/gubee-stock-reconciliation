@@ -1,0 +1,19 @@
+meta {
+  name: 5.5 GET saldo (espera 10)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/stocks/account-001/ABC-5
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.available: eq 10
+}
+
+docs {
+  Confirma que o cancelamento duplicado nao recompôs estoque: saldo 10.
+}

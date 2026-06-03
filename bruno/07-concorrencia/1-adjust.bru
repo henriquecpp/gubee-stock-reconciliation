@@ -1,0 +1,36 @@
+meta {
+  name: 7.1 STOCK_ADJUSTED available=1
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventId": "s7-evt-001",
+    "type": "STOCK_ADJUSTED",
+    "occurredAt": "2026-05-28T10:00:00Z",
+    "accountId": "account-001",
+    "sku": "ABC-7",
+    "available": 1,
+    "reason": "manual_adjustment"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.currentStock: eq 1
+}
+
+docs {
+  Pre-condicao: estoque 1 (so da para um pedido).
+}

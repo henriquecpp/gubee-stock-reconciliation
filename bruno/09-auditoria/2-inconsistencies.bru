@@ -1,0 +1,18 @@
+meta {
+  name: 9.2 GET inconsistencias (cenario 7)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/inconsistencies
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Lista eventos INCONSISTENT. Rode a pasta 07 antes para ver o pedido recusado.
+}

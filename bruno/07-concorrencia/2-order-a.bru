@@ -1,0 +1,36 @@
+meta {
+  name: 7.2 ORDER_CREATED A (quantity=1)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventId": "s7-evt-002",
+    "type": "ORDER_CREATED",
+    "occurredAt": "2026-05-28T10:05:00Z",
+    "marketplace": "MERCADO_LIVRE",
+    "accountId": "account-001",
+    "externalOrderId": "S7-ML-A",
+    "sku": "ABC-7",
+    "quantity": 1
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Cenario 7. ATENCAO: o Bruno dispara requisicoes em sequencia, nao em paralelo. Rodando em sequencia, este sai PROCESSED (1 -> 0) e o proximo sai INCONSISTENT. Para provar a concorrencia REAL (duas threads ao mesmo tempo), use examples/demo.sh ou o teste automatizado concurrentOrdersDoNotCreateNegativeStock. O importante: o saldo final NUNCA fica negativo.
+}

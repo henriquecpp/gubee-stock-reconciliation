@@ -1,0 +1,18 @@
+meta {
+  name: 9.1 GET historico do SKU (cenario 3)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/stocks/account-001/ABC-3/history
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Rastreabilidade (5.5). Mostra a linha do tempo: STOCK_ADJUSTED (delta 10), ORDER_CREATED (delta -2), ORDER_CANCELLED (delta +2). Rode a pasta 03 antes.
+}

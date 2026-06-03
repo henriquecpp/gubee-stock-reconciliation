@@ -1,0 +1,38 @@
+meta {
+  name: 6.2 ORDER_CANCELLED (chega ANTES do pedido)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventId": "s6-evt-002",
+    "type": "ORDER_CANCELLED",
+    "occurredAt": "2026-05-28T10:05:00Z",
+    "marketplace": "MERCADO_LIVRE",
+    "accountId": "account-001",
+    "externalOrderId": "S6-ML-1",
+    "sku": "ABC-6",
+    "quantity": 2
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq PENDING
+  res.body.currentStock: eq 10
+}
+
+docs {
+  Cenario 6. Reversao sem ORDER_CREATED correspondente -> fica PENDING e NAO mexe no saldo (segue 10).
+}

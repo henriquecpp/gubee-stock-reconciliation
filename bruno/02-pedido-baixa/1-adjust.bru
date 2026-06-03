@@ -1,0 +1,36 @@
+meta {
+  name: 2.1 STOCK_ADJUSTED available=10
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventId": "s2-evt-001",
+    "type": "STOCK_ADJUSTED",
+    "occurredAt": "2026-05-28T10:00:00Z",
+    "accountId": "account-001",
+    "sku": "ABC-2",
+    "available": 10,
+    "reason": "manual_adjustment"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.currentStock: eq 10
+}
+
+docs {
+  Pre-condicao do cenario 2: estoque inicial 10.
+}

@@ -1,0 +1,18 @@
+meta {
+  name: 6.5 GET eventos PENDING (espera vazio)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/events?status=PENDING
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  A pendencia foi reprocessada. A lista de PENDING deve estar vazia (verifique o corpo: array []).
+}

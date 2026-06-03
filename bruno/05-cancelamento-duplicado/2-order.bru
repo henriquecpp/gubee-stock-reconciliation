@@ -1,0 +1,37 @@
+meta {
+  name: 5.2 ORDER_CREATED quantity=2
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventId": "s5-evt-002",
+    "type": "ORDER_CREATED",
+    "occurredAt": "2026-05-28T10:05:00Z",
+    "marketplace": "MERCADO_LIVRE",
+    "accountId": "account-001",
+    "externalOrderId": "S5-ML-1",
+    "sku": "ABC-5",
+    "quantity": 2
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.currentStock: eq 8
+}
+
+docs {
+  Pedido baixa 2 -> 8.
+}

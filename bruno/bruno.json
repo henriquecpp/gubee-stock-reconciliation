@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Gubee Stock Reconciliation",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

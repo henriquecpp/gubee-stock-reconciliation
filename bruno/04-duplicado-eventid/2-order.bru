@@ -1,0 +1,38 @@
+meta {
+  name: 4.2 ORDER_CREATED (1a vez)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventId": "s4-evt-002",
+    "type": "ORDER_CREATED",
+    "occurredAt": "2026-05-28T10:05:00Z",
+    "marketplace": "MERCADO_LIVRE",
+    "accountId": "account-001",
+    "externalOrderId": "S4-ML-1",
+    "sku": "ABC-4",
+    "quantity": 2
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq PROCESSED
+  res.body.currentStock: eq 8
+}
+
+docs {
+  Primeira aplicacao do pedido: 10 -> 8.
+}

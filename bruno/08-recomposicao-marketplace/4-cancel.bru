@@ -1,0 +1,38 @@
+meta {
+  name: 8.4 ORDER_CANCELLED (mesmo pedido)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventId": "s8-evt-004",
+    "type": "ORDER_CANCELLED",
+    "occurredAt": "2026-05-28T10:15:00Z",
+    "marketplace": "MERCADO_LIVRE",
+    "accountId": "account-001",
+    "externalOrderId": "S8-ML-1",
+    "sku": "ABC-8",
+    "quantity": 2
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq IGNORED
+  res.body.currentStock: eq 10
+}
+
+docs {
+  Cenario 8. RESTORED e CANCELLED do mesmo pedido compartilham a chave logica de reversao. Como a recomposicao ja aconteceu, o cancelamento e IGNORED -> sem dupla recomposicao (segue 10).
+}

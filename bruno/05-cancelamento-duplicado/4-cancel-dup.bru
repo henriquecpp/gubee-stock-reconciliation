@@ -1,0 +1,38 @@
+meta {
+  name: 5.4 ORDER_CANCELLED (eventId B, mesmo pedido)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventId": "s5-evt-004",
+    "type": "ORDER_CANCELLED",
+    "occurredAt": "2026-05-28T10:11:00Z",
+    "marketplace": "MERCADO_LIVRE",
+    "accountId": "account-001",
+    "externalOrderId": "S5-ML-1",
+    "sku": "ABC-5",
+    "quantity": 2
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq IGNORED
+  res.body.currentStock: eq 10
+}
+
+docs {
+  Cenario 5. eventId diferente, mas mesma operacao (marketplace+account+externalOrderId+sku). A chave logica de reversao ja foi usada -> IGNORED. Estoque NAO sobe de novo (segue 10).
+}

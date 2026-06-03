@@ -1,0 +1,38 @@
+meta {
+  name: 6.3 ORDER_CREATED (chega DEPOIS)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/events
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "eventId": "s6-evt-003",
+    "type": "ORDER_CREATED",
+    "occurredAt": "2026-05-28T10:10:00Z",
+    "marketplace": "MERCADO_LIVRE",
+    "accountId": "account-001",
+    "externalOrderId": "S6-ML-1",
+    "sku": "ABC-6",
+    "quantity": 2
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq PROCESSED
+  res.body.currentStock: eq 10
+}
+
+docs {
+  Quando o pedido chega: baixa 2 (10 -> 8) e na mesma transacao reaplica a reversao PENDING (+2 -> 10). Saldo final 10.
+}
